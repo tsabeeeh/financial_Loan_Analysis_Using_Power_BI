@@ -3,6 +3,10 @@
 ## 📄 Project Overview  
 This project involves creating an interactive dashboard using **Power BI** to analyze financial loan data. The dashboard provides detailed insights into loan applications, funded amounts, repayment statuses, and trends across various categories.
 
+![Banner](https://github.com/tsabeeeh/financial_Loan_Analysis_Using_Power_BI/blob/main/Financial%20Loan%201.PNG)
+
+![Banner](https://github.com/tsabeeeh/financial_Loan_Analysis_Using_Power_BI/blob/main/Financial%20Loan%202.PNG)
+
 ---
 
 ## 🛠️ Tools Used  
@@ -47,6 +51,8 @@ This project involves creating an interactive dashboard using **Power BI** to an
 
 ---
 
-## 📧 Contact  
+## 📧 Contact  :
+
 - **LinkedIn:**  https://www.linkedin.com/in/tsabeh-hamed-data-analyst
+  
 - **Email:** tsabehamed@gmail.com
