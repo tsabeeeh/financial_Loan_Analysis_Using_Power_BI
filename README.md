@@ -1,58 +1,50 @@
-# 💰 Financial Loan Analysis Dashboard Using POWER BI
+# Loan portfolio: where the money went and what came back
 
-## 📄 Project Overview  
-This project involves creating an interactive dashboard using **Power BI** to analyze financial loan data. The dashboard provides detailed insights into loan applications, funded amounts, repayment statuses, and trends across various categories.
+A two-page Power BI report on a consumer loan book. 38,576 applications, 435.76M funded, 473.07M received back.
 
-![Banner](https://github.com/tsabeeeh/financial_Loan_Analysis_Using_Power_BI/blob/main/Financial%20Loan%201.PNG)
+**Tools:** Power BI, DAX (time intelligence, field parameters), data modelling
 
-![Banner](https://github.com/tsabeeeh/financial_Loan_Analysis_Using_Power_BI/blob/main/Financial%20Loan%202.PNG)
+![Summary](docs/summary.png)
 
----
+## The question
 
-## 🛠️ Tools Used  
-- **Power BI**: To build the dashboard and perform data visualization.
+The book grew every quarter. The question a risk team actually needs answered is whether the loans that perform pay for the ones that fail, and what the failures cost.
 
----
+## The data
 
-## 🎯 Key Objectives  
-- Analyze the total loan applications and funded amounts.  
-- Visualize loan repayment statuses (Fully Paid, Charged Off, Current).  
-- Explore trends in loan purposes, states, and terms.  
-- Highlight interest rate distributions by loan status.  
+One row per loan application: funded amount, amount received, interest rate, grade, term, purpose, debt-to-income ratio, home ownership, address state, issue date and loan status (Fully Paid, Current, Charged Off). Originations run through 2021.
 
----
+## What I built
 
-## 📊 Key Metrics  
-### Dashboard 1: General Overview  
-- **Total Loan Applications:** $38.58K  
-- **Total Funded Amount:** $435.76M  
-- **Total Received:** $473.07M  
-- **MTD Loan Applications:** 4,314  
+**Page 1, portfolio summary.** KPI cards for total applications, total funded, total received and month-to-date applications; a month-by-month trend; funded and received by loan purpose; applications by state on a map; term mix; and four slicers (purpose, grade, state, loan status).
 
-#### Key Insights:  
-- Loan data can be filtered by **Purpose**, **Grade**, **Address State**, and **Loan Status**.  
-- Monthly and purpose-based breakdown of loans reveals funding and application trends.  
+A field parameter called Selected Measure drives the trend, the map and the purpose chart, so the reader can switch all three between applications, funded amount and received amount without leaving the page. Month-to-date applications is a time-intelligence measure rather than a static number.
 
----
+**Page 2, repayment performance.** Cards and a table split by loan status, a quarterly table, interest rate by status, debt-to-income against loan amount as a scatter, term distribution as a 100% stacked bar, and loan amount by home ownership.
 
-### Dashboard 2: Loan Repayment Analysis  
-- **Fully Paid Amount:** $351.36M  
-- **Current Amount:** $18.87M  
-- **Charged Off Amount:** $65.53M  
-- **Interest Rate Analysis:** Displays interest rate variations across loan statuses.  
+## What it shows
 
-#### Key Insights:  
-- Loan statuses are distributed as:  
-  - **Fully Paid (83.33%)**  
-  - **Charged Off (13.22%)**  
-  - **Current (3.45%)**  
-- Loan Term Analysis:  
-  - 28.8% of loans have terms of **36 months**, while 73.2% are for **60 months**. 
+- 32,145 loans are fully paid (83.3%), 5,333 are charged off (13.8%) and 1,098 are current (2.8%).
+- Fully paid loans returned 411.59M on 351.36M funded, a 117% return.
+- Charged-off loans took 65.52M of funding and returned 37.28M, so about 28.24M of principal was never recovered.
+- Across the whole book, 473.07M came back on 435.76M funded, an 8.6% gross return. That is the number the 28.24M sits against.
+- Origination grows every quarter: 7,238 applications in Q1 to 12,146 in Q4, with funded amount moving from 55.9M to 146.6M over the same four quarters.
+- 36-month terms are 73.2% of the book (28.24K loans); 60-month terms are 26.8%.
+- Debt consolidation is the largest purpose by funded amount and dominates the purpose chart.
 
----
+## What I would do with it
 
-## 📧 Contact  :
+1. **Price the failure rate into the rate.** A 117% return on the performing book against 28.24M of lost principal is the entire margin argument, and it belongs in the pricing conversation, not only in the monthly report.
+2. **Screen on debt-to-income at application.** It is in the file at origination and it is the field most likely to separate the statuses once it is plotted as an average rather than a sum.
+3. **Watch the quarter where funded and received start to separate.** That divergence is the earliest warning that growth is coming from weaker loans.
 
-- **LinkedIn:**  https://www.linkedin.com/in/tsabeh-hamed-data-analyst
-  
-- **Email:** tsabehamed@gmail.com
+## Limits
+
+- One year of originations. Without a vintage view, the loans have not had equal time to mature, so the status split is a snapshot rather than a survival curve.
+- "Received" is total payments, not profit. Cost of funds, servicing costs and post-write-off recoveries are not in the file.
+- Status is as recorded in the snapshot; current loans will move.
+
+## In this repo
+
+- `powerbi/loan-portfolio.pbix` — the report
+- `docs/summary.png`, `docs/repayment-performance.png` — page screenshots
