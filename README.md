@@ -1,5 +1,7 @@
 # Loan portfolio: where the money went and what came back
 
+![Cover](docs/cover.png)
+
 A two-page Power BI report on a consumer loan book. 38,576 applications, 435.76M funded, 473.07M received back.
 
 **Tools:** Power BI, DAX (time intelligence, field parameters), data modelling
